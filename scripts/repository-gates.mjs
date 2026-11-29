@@ -1,6 +1,8 @@
 #!/usr/bin/env node
 // Usage: node scripts/repository-gates.mjs --verify|--apply OWNER/REPO [branch]
 import { execFileSync } from 'node:child_process';
+import console from 'node:console';
+import process from 'node:process';
 
 const [mode, repo, branch = 'main'] = process.argv.slice(2);
 if (!['--verify', '--apply'].includes(mode) || !/^[\w.-]+\/[\w.-]+$/.test(repo ?? '')) {
